@@ -34,4 +34,4 @@ def test_predict_rejects_out_of_range_value(client):
 def test_front_end_is_served(client):
     response = client.get("/")
     assert response.status_code == 200
-    assert b"Triagem de Risco Materno" in response.data
+    assert b"Maternal Health Risk Triage" in response.data

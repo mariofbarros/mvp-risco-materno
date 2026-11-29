@@ -14,8 +14,8 @@
 **1:15 – 2:15 | Aplicação rodando**
 - Terminal: `cd api` e `python app.py`.
 - Navegador em http://127.0.0.1:5000.
-- Caso 1: valores padrão (25 anos, 120/80, glicemia 7) → **Baixo risco** (verde).
-- Caso 2: 35 anos, 150/100, glicemia 15 → **Alto risco** (vermelho).
+- Caso 1: valores padrão (25 anos, 120/80, glicemia 7) → **Low risk** (verde).
+- Caso 2: 35 anos, 150/100, glicemia 15 → **High risk** (vermelho).
 - Opcional: frequência cardíaca 7 → mensagem de validação da API.
 - "O modelo é carregado uma única vez no back-end Flask, embarcado no próprio serviço."
 
