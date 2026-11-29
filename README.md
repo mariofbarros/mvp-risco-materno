@@ -2,80 +2,80 @@
 [![Warning: Not for Production](https://img.shields.io/badge/Warning-Not_for_Production-red)]()
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mariofbarros/mvp-risco-materno/blob/main/notebook/mvp_risco_materno.ipynb)
 
-# Triagem de Risco Materno
+# Maternal Health Risk Triage
 
-Aplicação full stack que classifica o **risco de uma gestação** (baixo, médio ou alto) a partir de seis sinais vitais, usando um modelo de machine learning treinado com **Scikit-Learn**. O modelo é embarcado em um back-end **Flask** e consumido por um front-end em **HTML, CSS e JavaScript puro**.
+A full stack application that classifies the **risk level of a pregnancy** (low, mid or high) from six vital signs, using a machine learning model trained with **Scikit-Learn**. The model is embedded in a **Flask** back-end and consumed by a **Vanilla JavaScript**, **HTML5** and **CSS3** front-end.
 
-MVP da disciplina **Engenharia de Sistemas de Software Inteligentes** (pós-graduação).
+MVP for the **Intelligent Software Systems Engineering** course (postgraduate program).
 
-**Vídeo de apresentação:** _adicionar link aqui_
+**Presentation video:** _add link here_
 
-## Funcionalidades
+## Features
 
-- **Notebook de ML completo**: carga por URL, análise exploratória, limpeza, holdout, padronização e normalização em pipelines, validação cruzada, comparação de KNN, Árvore de Decisão, Naive Bayes e SVM, GridSearch e exportação do modelo.
-- **Modelo embarcado**: o pipeline (`model.pkl`) é carregado uma única vez na inicialização da API.
-- **Predição em tempo real**: o usuário informa os sinais vitais e o resultado aparece na tela, com cor por nível de risco.
-- **Validação de entrada**: a API rejeita campos ausentes, não numéricos ou fora de faixas fisiológicas.
-- **Portão de qualidade**: testes PyTest impedem a implantação de um modelo que não atinja os thresholds de desempenho.
+- **Complete ML notebook**: data loading from a URL, exploratory analysis, data cleaning, holdout split, standardization and normalization inside pipelines, cross-validation, comparison of KNN, Decision Tree, Naive Bayes and SVM, GridSearch and model export.
+- **Embedded model**: the trained pipeline (`model.pkl`) is loaded once when the API starts.
+- **Real-time prediction**: the user enters the vital signs and the result is shown on screen, color-coded by risk level.
+- **Input validation**: the API rejects missing, non-numeric or out-of-range fields.
+- **Quality gate**: PyTest tests block the deployment of a model that does not meet the performance thresholds.
 
 ## Dataset
 
-[Maternal Health Risk – UCI ML Repository](https://archive.ics.uci.edu/dataset/863/maternal+health+risk) (CC BY 4.0): 1.014 registros coletados em hospitais e clínicas da zona rural de Bangladesh. Uma cópia está em [`data/maternal_health_risk.csv`](data/maternal_health_risk.csv) e é lida pelo notebook via URL raw.
+[Maternal Health Risk – UCI ML Repository](https://archive.ics.uci.edu/dataset/863/maternal+health+risk) (CC BY 4.0): 1,014 records collected from hospitals and clinics in rural Bangladesh. A copy is stored in [`data/maternal_health_risk.csv`](data/maternal_health_risk.csv) and loaded by the notebook through its raw URL.
 
-| Atributo | Descrição | Unidade |
+| Feature | Description | Unit |
 |---|---|---|
-| `Age` | Idade da gestante | anos |
-| `SystolicBP` / `DiastolicBP` | Pressão arterial sistólica / diastólica | mmHg |
-| `BS` | Glicemia | mmol/L |
-| `BodyTemp` | Temperatura corporal | °F |
-| `HeartRate` | Frequência cardíaca | bpm |
-| `RiskLevel` | Classe alvo: `low risk`, `mid risk`, `high risk` | – |
+| `Age` | Age of the pregnant woman | years |
+| `SystolicBP` / `DiastolicBP` | Systolic / diastolic blood pressure | mmHg |
+| `BS` | Blood sugar | mmol/L |
+| `BodyTemp` | Body temperature | °F |
+| `HeartRate` | Resting heart rate | bpm |
+| `RiskLevel` | Target: `low risk`, `mid risk`, `high risk` | – |
 
-## Resultados do modelo
+## Model Results
 
-Antes de modelar, foram removidas **562 linhas duplicadas** (55% do dataset), que causariam vazamento entre treino e teste, e 2 registros com frequência cardíaca impossível. O modelo escolhido pela validação cruzada foi a **Árvore de Decisão** (`max_depth=4`, `class_weight="balanced"`):
+Before modeling, **562 duplicate rows** (55% of the dataset) were removed, since they would leak data between the training and test sets, along with 2 records with an impossible heart rate. Cross-validation selected a **Decision Tree** (`max_depth=4`, `class_weight="balanced"`):
 
-| Métrica (teste holdout, 91 gestantes) | Valor |
+| Metric (holdout test set, 91 patients) | Value |
 |---|---|
-| Acurácia | 0,758 |
-| F1 macro | 0,697 |
-| Recall da classe `high risk` | 0,957 |
+| Accuracy | 0.758 |
+| Macro F1 | 0.697 |
+| Recall of `high risk` | 0.957 |
 
-Os detalhes, a comparação entre algoritmos e a análise dos resultados estão no [notebook](notebook/mvp_risco_materno.ipynb).
+The full model comparison and the analysis of the results are in the [notebook](notebook/mvp_risco_materno.ipynb) (written in Portuguese).
 
-## Tecnologias
+## Tech Stack
 
 - **Machine Learning**: Python, Scikit-Learn, Pandas, Matplotlib, Seaborn (Google Colab)
 - **Back-end**: Python, Flask
-- **Front-end**: HTML5, CSS3, JavaScript (ES6+) com `fetch` nativo
-- **Testes**: PyTest
+- **Front-end**: HTML5, CSS3, Vanilla JavaScript (ES6+) with the native `fetch` API
+- **Testing**: PyTest
 
-## Estrutura
+## Project Structure
 
 ```
 mvp-risco-materno/
-├── data/                     # dataset (lido pelo notebook via URL raw)
-├── notebook/                 # notebook do processo de ML (Colab)
-├── api/                      # back-end Flask
-│   ├── app.py                # rotas: /, /health, /predict
-│   ├── model_service.py      # carga do modelo e validação da entrada
+├── data/                     # dataset (loaded by the notebook via raw URL)
+├── notebook/                 # ML notebook (Colab)
+├── api/                      # Flask back-end
+│   ├── app.py                # routes: /, /health, /predict
+│   ├── model_service.py      # model loading and input validation
 │   ├── model/
-│   │   ├── model.pkl         # pipeline exportado pelo notebook (embarcado)
-│   │   └── golden_test.csv   # conjunto de teste (holdout) usado no PyTest
-│   ├── tests/                # testes PyTest (desempenho do modelo e API)
+│   │   ├── model.pkl         # pipeline exported by the notebook (embedded)
+│   │   └── golden_test.csv   # holdout test set used by PyTest
+│   ├── tests/                # PyTest tests (model performance and API)
 │   └── requirements.txt
-└── front/                    # front-end HTML, CSS e JavaScript
+└── front/                    # HTML, CSS and JavaScript front-end
 ```
 
-## Pré-requisitos
+## Prerequisites
 
-- **Python 3.11** ou superior
+- **Python 3.11** or later
 - **Git**
-- **Navegador** (Google Chrome, Firefox ou outro)
+- **Web browser** (Google Chrome, Firefox or any other)
 
-## Como executar
+## Setup Guide
 
-1. Clone o repositório e instale as dependências:
+1. Clone the repository and install the dependencies:
 
    ```bash
    git clone https://github.com/mariofbarros/mvp-risco-materno.git
@@ -85,15 +85,15 @@ mvp-risco-materno/
    pip install -r requirements.txt
    ```
 
-2. Inicie a API:
+2. Start the API:
 
    ```bash
    python app.py
    ```
 
-3. Acesse **http://127.0.0.1:5000** no navegador (o Flask também serve o front-end). Outra opção é abrir `front/index.html` direto no navegador com a API rodando.
+3. Open **http://127.0.0.1:5000** in your browser (Flask also serves the front-end). Alternatively, open `front/index.html` directly in the browser while the API is running.
 
-Exemplo de chamada direta à API:
+Calling the API directly:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/predict \
@@ -102,39 +102,39 @@ curl -X POST http://127.0.0.1:5000/predict \
 # {"label": "Alto risco", "risk": "high risk"}
 ```
 
-> O `model.pkl` foi gerado com scikit-learn 1.9.1, versão fixada no `requirements.txt` para garantir compatibilidade na carga do pickle.
+> `model.pkl` was generated with scikit-learn 1.9.1, the version pinned in `requirements.txt` to keep the pickle loadable.
 
-## Teste automatizado do modelo
+## Automated Model Test
 
 ```bash
 cd api
 pytest -v
 ```
 
-`tests/test_model.py` carrega o `model.pkl` e avalia as predições no conjunto de teste guardado (`golden_test.csv`). O teste **falha** se o modelo não atingir os requisitos mínimos abaixo, o que impede a implantação de um modelo substituto com desempenho inferior:
+`tests/test_model.py` loads `model.pkl` and evaluates its predictions on the stored holdout test set (`golden_test.csv`). The test **fails** if the model does not meet the minimum requirements below, which prevents a worse replacement model from being deployed:
 
-| Métrica | Threshold | Justificativa |
+| Metric | Threshold | Rationale |
 |---|---|---|
-| Acurácia | ≥ 0,70 | desempenho geral mínimo |
-| F1 macro | ≥ 0,65 | equilíbrio entre as três classes, apesar do desbalanceamento |
-| Recall `high risk` | ≥ 0,85 | não deixar passar gestantes de alto risco, o erro mais grave |
+| Accuracy | ≥ 0.70 | minimum overall performance |
+| Macro F1 | ≥ 0.65 | balance across the three classes despite class imbalance |
+| Recall of `high risk` | ≥ 0.85 | missing a high-risk pregnancy is the most serious error |
 
-`tests/test_api.py` verifica a integração do modelo com a API e a validação das entradas.
+`tests/test_api.py` checks the model integration with the API and the input validation.
 
-## Segurança e privacidade
+## Security and Privacy
 
-O notebook traz uma seção sobre como aplicar práticas de desenvolvimento de software seguro ao problema: LGPD (dados de saúde são sensíveis), minimização, pseudonimização com HMAC, generalização e k-anonimato (com exemplo calculado sobre o dataset), validação de entrada na API e cuidados com a carga de arquivos pickle.
+The notebook includes a section on applying secure software development practices to this problem: Brazil's LGPD (health data is sensitive personal data), data minimization, pseudonymization with HMAC, generalization and k-anonymity (with an example computed on the dataset), API input validation and safe loading of pickle files.
 
-## ⚠️ Aviso
+## ⚠️ Disclaimer
 
-> **Projeto acadêmico**
+> **Academic Project Notice**
 >
-> Este repositório contém um **projeto de pós-graduação** desenvolvido para fins educacionais, como **Prova de Conceito (PoC)**. Ele **não** é destinado a uso em produção nem a apoio a decisões clínicas reais.
+> This repository contains a **postgraduate project** developed for educational purposes and as a **Proof of Concept (PoC)**. It is **not** intended for production use or to support real clinical decisions.
 >
-> **Principais limitações:**
-> - **Clínica:** o modelo foi treinado com poucos dados de uma única região e não substitui a avaliação de um profissional de saúde.
-> - **Segurança:** a aplicação não tem autenticação, autorização, HTTPS nem criptografia de dados, que seriam obrigatórios para lidar com dados de saúde.
-> - **Escalabilidade:** a arquitetura foi pensada para uso local, por um único usuário.
+> **Key Limitations:**
+> - **Clinical:** the model was trained on a small dataset from a single region and does not replace the assessment of a healthcare professional.
+> - **Security:** the application lacks authentication, authorization, HTTPS and data encryption, all of which would be required to handle health data.
+> - **Scalability:** the architecture is designed for a single-user, local environment.
 >
-> **Uso:**
-> Fique à vontade para estudar o código, mas não o implante em um ambiente real sem validação clínica, refatoração e auditoria de segurança.
+> **Usage:**
+> Feel free to review the code for educational insights, but please do not deploy it in a live environment without clinical validation, significant refactoring and a security audit.
