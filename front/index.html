@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triagem de Risco Materno</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Triagem de Risco Materno</h1>
+      <p>Informe os sinais vitais da gestante para estimar o nível de risco da gestação.</p>
+    </header>
+
+    <form id="risk-form" novalidate>
+      <label>Idade (anos)
+        <input type="number" name="Age" min="10" max="70" step="1" value="25" required>
+      </label>
+      <label>Pressão sistólica (mmHg)
+        <input type="number" name="SystolicBP" min="60" max="200" step="1" value="120" required>
+      </label>
+      <label>Pressão diastólica (mmHg)
+        <input type="number" name="DiastolicBP" min="40" max="140" step="1" value="80" required>
+      </label>
+      <label>Glicemia (mmol/L)
+        <input type="number" name="BS" min="3" max="25" step="0.1" value="7.0" required>
+      </label>
+      <label>Temperatura corporal (°F)
+        <input type="number" name="BodyTemp" min="95" max="106" step="0.1" value="98.0" required>
+      </label>
+      <label>Frequência cardíaca (bpm)
+        <input type="number" name="HeartRate" min="40" max="200" step="1" value="76" required>
+      </label>
+      <button type="submit">Classificar risco</button>
+    </form>
+
+    <section id="result" class="result hidden" aria-live="polite"></section>
+
+    <footer>
+      Ferramenta de apoio à triagem. Não substitui a avaliação de um profissional de saúde.
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
