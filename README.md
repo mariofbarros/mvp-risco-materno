@@ -99,7 +99,7 @@ Calling the API directly:
 curl -X POST http://127.0.0.1:5000/predict \
   -H "Content-Type: application/json" \
   -d '{"Age": 35, "SystolicBP": 150, "DiastolicBP": 100, "BS": 15, "BodyTemp": 98, "HeartRate": 88}'
-# {"label": "Alto risco", "risk": "high risk"}
+# {"label": "High risk", "risk": "high risk"}
 ```
 
 > `model.pkl` was generated with scikit-learn 1.9.1, the version pinned in `requirements.txt` to keep the pickle loadable.

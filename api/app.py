@@ -8,9 +8,9 @@ from model_service import ValidationError, load_model, predict
 FRONT_DIR = Path(__file__).resolve().parent.parent / "front"
 
 RISK_LABELS = {
-    "low risk": "Baixo risco",
-    "mid risk": "Risco médio",
-    "high risk": "Alto risco",
+    "low risk": "Low risk",
+    "mid risk": "Mid risk",
+    "high risk": "High risk",
 }
 
 

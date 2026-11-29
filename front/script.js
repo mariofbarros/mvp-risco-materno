@@ -20,7 +20,7 @@ function readForm() {
 async function classify(event) {
   event.preventDefault();
   if (!form.checkValidity()) {
-    showResult("Preencha todos os campos dentro das faixas indicadas.", "error");
+    showResult("Please fill in all fields within the allowed ranges.", "error");
     return;
   }
   const button = form.querySelector("button");
@@ -33,12 +33,12 @@ async function classify(event) {
     });
     const body = await response.json();
     if (!response.ok) {
-      showResult(body.error || "Erro ao classificar.", "error");
+      showResult(body.error || "Could not classify the data.", "error");
       return;
     }
-    showResult(`Resultado: ${body.label}`, RISK_CLASSES[body.risk] || "error");
+    showResult(`Result: ${body.label}`, RISK_CLASSES[body.risk] || "error");
   } catch (error) {
-    showResult("Não foi possível conectar à API. Verifique se o back-end está rodando.", "error");
+    showResult("Could not reach the API. Make sure the back-end is running.", "error");
   } finally {
     button.disabled = false;
   }

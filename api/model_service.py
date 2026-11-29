@@ -30,17 +30,17 @@ def load_model(path: Path = MODEL_PATH):
 def validate_input(payload: dict) -> pd.DataFrame:
     """Valida o JSON recebido e devolve um DataFrame com uma linha, na ordem do treino."""
     if not isinstance(payload, dict):
-        raise ValidationError("O corpo da requisição deve ser um objeto JSON.")
+        raise ValidationError("The request body must be a JSON object.")
     values = {}
     for name, (low, high) in FEATURE_RANGES.items():
         if name not in payload:
-            raise ValidationError(f"Campo obrigatório ausente: {name}.")
+            raise ValidationError(f"Missing required field: {name}.")
         try:
             value = float(payload[name])
         except (TypeError, ValueError):
-            raise ValidationError(f"O campo {name} deve ser numérico.") from None
+            raise ValidationError(f"Field {name} must be numeric.") from None
         if not low <= value <= high:
-            raise ValidationError(f"O campo {name} deve estar entre {low} e {high}.")
+            raise ValidationError(f"Field {name} must be between {low} and {high}.")
         values[name] = value
     return pd.DataFrame([values], columns=list(FEATURE_RANGES))
 
