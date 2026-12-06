@@ -13,6 +13,8 @@
       <p>Enter the vital signs of the pregnant woman to estimate the pregnancy risk level.</p>
     </header>
 
+    <!-- novalidate: a validação é feita no script.js para mostrar a mensagem no próprio painel.
+         Os "name" dos inputs são os nomes das colunas esperadas pelo modelo. -->
     <form id="risk-form" novalidate>
       <label>Age (years)
         <input type="number" name="Age" min="10" max="70" step="1" value="25" required>
@@ -35,6 +37,8 @@
       <button type="submit">Classify risk</button>
     </form>
 
+    <!-- Caixa de resultado: começa oculta e é preenchida pelo script.js.
+         aria-live faz leitores de tela anunciarem o resultado. -->
     <section id="result" class="result hidden" aria-live="polite"></section>
 
     <footer>

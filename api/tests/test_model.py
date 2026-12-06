@@ -21,6 +21,8 @@ MIN_F1_MACRO = 0.65
 MIN_RECALL_HIGH_RISK = 0.85  # deixar passar gestante de alto risco é o erro mais grave
 
 
+# Carrega o modelo e o conjunto de teste (holdout salvo pelo notebook) uma única vez
+# e devolve (classes reais, classes previstas) para todos os testes abaixo.
 @pytest.fixture(scope="module")
 def predictions():
     model = load_model()
@@ -41,5 +43,6 @@ def test_f1_macro(predictions):
 
 def test_recall_high_risk(predictions):
     y_true, y_pred = predictions
+    # Recall só da classe "high risk": das gestantes de alto risco, quantas o modelo acertou.
     recall = recall_score(y_true, y_pred, labels=["high risk"], average="macro")
     assert recall >= MIN_RECALL_HIGH_RISK
